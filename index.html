@@ -29,9 +29,9 @@
         body {
             background-color: #020406;
             background-image: 
-                radial-gradient(at 0% 0%, rgba(0, 255, 102, 0.05) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(0, 255, 102, 0.02) 0px, transparent 50%),
-                radial-gradient(at 50% 50%, rgba(2, 4, 6, 0.9) 0px, transparent 100%);
+                radial-gradient(at 0% 0%, rgba(0, 255, 102, 0.07) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.04) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(2, 4, 6, 0.92) 0px, transparent 100%);
             background-attachment: fixed;
             scroll-behavior: smooth;
         }
@@ -45,13 +45,13 @@
             z-index: 9999;
             background-size: 100% 4px, 6px 100%;
             pointer-events: none;
-            opacity: 0.5;
+            opacity: 0.45;
         }
         /* Cyberpunk dynamický scanline bar */
         .scanline-bar {
             width: 100%;
             height: 120px;
-            background: linear-gradient(0deg, transparent, rgba(0, 255, 102, 0.15), transparent);
+            background: linear-gradient(0deg, transparent, rgba(0, 255, 102, 0.12), transparent);
             position: fixed;
             top: -120px;
             animation: scanline 8s linear infinite;
@@ -77,33 +77,66 @@
         }
 
         .grid-bg {
-            background-image: radial-gradient(rgba(0, 255, 102, 0.15) 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-image: linear-gradient(to right, rgba(0, 255, 102, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 255, 102, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
         }
         .glass {
-            background: rgba(2, 4, 6, 0.85);
-            backdrop-filter: blur(12px);
+            background: rgba(2, 4, 6, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(0, 255, 102, 0.25);
-            box-shadow: 0 0 15px rgba(0, 255, 102, 0.05);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.06);
         }
+        /* HUD rohové zameriavače pre vylepšený dizajn */
+        .hud-panel {
+            position: relative;
+        }
+        .hud-panel::before, .hud-panel::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .hud-panel::before {
+            top: -1px; left: -1px;
+            border-top: 2px solid #00ff66;
+            border-left: 2px solid #00ff66;
+        }
+        .hud-panel::after {
+            bottom: -1px; right: -1px;
+            border-bottom: 2px solid #00ff66;
+            border-right: 2px solid #00ff66;
+        }
+        .hud-panel-omega::before {
+            border-top-color: #d946ef;
+            border-left-color: #d946ef;
+        }
+        .hud-panel-omega::after {
+            border-bottom-color: #d946ef;
+            border-right-color: #d946ef;
+        }
+
         .style-tag {
-            background: rgba(5, 9, 14, 0.9);
-            border: 1px solid rgba(0, 255, 102, 0.15);
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: linear-gradient(145deg, rgba(5, 9, 14, 0.95), rgba(2, 4, 6, 0.98));
+            border: 1px solid rgba(0, 255, 102, 0.16);
+            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
         .style-tag:hover {
-            transform: translateY(-3px) scale(1.02);
+            transform: translateY(-3px) scale(1.015);
             border-color: #00ff66;
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.25), inset 0 0 10px rgba(0, 255, 102, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 255, 102, 0.18), inset 0 0 12px rgba(0, 255, 102, 0.08);
         }
         .pricing-card {
-            background: rgba(5, 9, 14, 0.95);
-            border: 1px solid rgba(0, 255, 102, 0.1);
+            background: linear-gradient(180deg, rgba(8, 14, 21, 0.96), rgba(3, 6, 10, 0.98));
+            border: 1px solid rgba(0, 255, 102, 0.14);
             transition: all 0.3s ease;
         }
         .pricing-card:hover {
+            transform: translateY(-4px);
             border-color: #00ff66;
-            box-shadow: 0 0 25px rgba(0, 255, 102, 0.2), inset 0 0 15px rgba(0, 255, 102, 0.05);
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.2), inset 0 0 15px rgba(0, 255, 102, 0.05);
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -122,6 +155,14 @@
         .terminal-glow-heavy {
             text-shadow: 0 0 25px rgba(0, 255, 102, 0.9), 0 0 50px rgba(0, 255, 102, 0.4);
         }
+        /* Vianočný snow/glitch shimmer */
+        @keyframes xmasPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.25), inset 0 0 12px rgba(0, 255, 102, 0.1); }
+            50% { box-shadow: 0 0 28px rgba(0, 255, 102, 0.35), inset 0 0 18px rgba(239, 68, 68, 0.15); }
+        }
+        .xmas-glow {
+            animation: xmasPulse 3s infinite ease-in-out;
+        }
     </style>
 </head>
 <body class="text-slate-300 font-mono antialiased">
@@ -132,11 +173,15 @@
     <nav class="sticky top-0 z-50 glass px-6 py-4">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 border border-brand-primary flex items-center justify-center font-bold text-brand-primary italic animate-pulse shadow-[0_0_10px_#00ff66]">[M]</div>
-                <span class="text-lg font-bold tracking-widest uppercase text-white font-sans cyber-glitch">MUSICAL <span class="text-brand-primary terminal-glow">UNIVERSE_</span></span>
+                <div class="w-9 h-9 border border-brand-primary flex items-center justify-center font-bold text-brand-primary italic animate-pulse shadow-[0_0_12px_#00ff66] bg-brand-primary/5">[M]</div>
+                <div>
+                    <span class="text-lg font-bold tracking-widest uppercase text-white font-sans cyber-glitch block leading-none">MUSICAL <span class="text-brand-primary terminal-glow">UNIVERSE_</span></span>
+                    <span class="text-[8px] text-slate-500 tracking-[0.3em] uppercase hidden sm:block">CYBER_HUD // V5.5_PRO</span>
+                </div>
             </div>
-            <div class="hidden md:flex gap-8 text-xs font-bold tracking-widest">
+            <div class="hidden md:flex gap-7 text-xs font-bold tracking-widest items-center">
                 <a href="#library" class="text-slate-400 hover:text-brand-primary cyber-glitch transition">&gt; KNIŽNICA</a>
+                <a href="#pro-workstation" class="text-slate-400 hover:text-brand-primary cyber-glitch transition">&gt; PRO_TOOLS</a>
                 <a href="#pricing" class="text-slate-400 hover:text-brand-primary cyber-glitch transition">&gt; PRÍSTUPY</a>
                 <a href="https://gamepla631.github.io/TheMusicalUniverse/" target="_blank" class="text-cyan-400 hover:text-cyan-300 cyber-glitch transition">&gt; TEXT_GEN.EXE ↗</a>
             </div>
@@ -153,19 +198,55 @@
         ::: PREMIUM ACCESS ACTIVE ::: EXPIRATION_DATE: <span id="expiry-date-display" class="font-bold underline">--.--.----</span> :::
     </div>
 
+    <!-- Banner Aktívnej Kalendárovej Udalosti / Zľavy (Skrytý kalendár riadi zobrazenie) -->
+    <div id="event-discount-banner" class="hidden bg-gradient-to-r from-red-950/90 via-black to-emerald-950/90 border-b border-brand-primary/40 text-center py-2.5 px-4 text-[10px] font-bold tracking-[0.2em] uppercase">
+        <span class="text-brand-primary animate-pulse mr-2">[EVENT_PROTOCOL_ACTIVE]</span>
+        <span id="event-banner-text" class="text-white"></span>
+    </div>
+
     <!-- Hero -->
-    <header class="relative pt-24 pb-16 px-6 text-center overflow-hidden">
-        <div class="absolute inset-0 grid-bg opacity-40 -z-10"></div>
-        <div class="max-w-4xl mx-auto animate-fade">
-            <div class="inline-flex items-center gap-2 border border-brand-primary/50 bg-brand-card/80 px-3 py-1 rounded-none text-[9px] font-bold text-brand-primary mb-6 uppercase tracking-[0.2em] shadow-[0_0_15px_rgba(0,255,102,0.2)]">
-                <span class="inline-block w-2 h-2 bg-brand-primary animate-ping"></span>
-                SYSTEM STATUS: ONLINE // DATA decrypted
+    <header class="relative pt-20 pb-14 px-6 text-center overflow-hidden border-b border-brand-primary/15">
+        <div class="absolute inset-0 grid-bg opacity-60 -z-10"></div>
+        <div class="max-w-5xl mx-auto animate-fade">
+            <!-- Telemetry Bar -->
+            <div class="flex flex-wrap justify-center items-center gap-3 mb-7">
+                <div class="inline-flex items-center gap-2 border border-brand-primary/50 bg-brand-card/90 px-3 py-1 text-[9px] font-bold text-brand-primary uppercase tracking-[0.2em] shadow-[0_0_15px_rgba(0,255,102,0.18)]">
+                    <span class="inline-block w-2 h-2 bg-brand-primary animate-ping"></span>
+                    SYSTEM STATUS: ONLINE // DATA DECRYPTED
+                </div>
+                <div class="inline-flex items-center gap-2 border border-cyan-500/40 bg-brand-card/90 px-3 py-1 text-[9px] font-bold text-cyan-400 uppercase tracking-[0.2em]">
+                    SYS_CLOCK: <span id="hud-clock">--:--:--</span>
+                </div>
+                <div id="hero-discount-pill" class="hidden inline-flex items-center gap-2 border border-amber-400/60 bg-amber-950/40 px-3 py-1 text-[9px] font-bold text-amber-300 uppercase tracking-[0.2em] shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+                    ACTIVE_DISCOUNT: <span id="hero-discount-val">-0%</span>
+                </div>
             </div>
+
             <h1 class="text-5xl md:text-7xl font-black mb-6 leading-[0.9] uppercase tracking-tighter text-white font-sans cyber-glitch">PRO_<span class="text-brand-primary terminal-glow-heavy">KEYWORDS</span></h1>
             <p class="text-slate-400 text-sm md:text-base mb-10 leading-relaxed font-mono max-w-2xl mx-auto cyber-glitch">
-                [DATABASE_VER: 5.0] [NODES: 257+] [PAYLOAD: SUNO_PROMPTS] <br>
+                [DATABASE_VER: 5.5] [NODES: 277+] [OMEGA_TIER: +20 GOD_NODES] <br>
                 Zoznam optimalizovaných hudobných parametrov pripravených pre okamžité zavedenie do neurónových sietí.
             </p>
+
+            <!-- Quick Stats HUD -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto text-left">
+                <div class="glass hud-panel p-3">
+                    <p class="text-[8px] text-slate-500 uppercase tracking-widest">TOTAL_NODES</p>
+                    <p class="text-lg font-bold text-white font-mono">277+ <span class="text-[9px] text-brand-primary">READY</span></p>
+                </div>
+                <div class="glass hud-panel hud-panel-omega p-3 border-fuchsia-500/30">
+                    <p class="text-[8px] text-fuchsia-400/80 uppercase tracking-widest">OMEGA_GOD_TIER</p>
+                    <p class="text-lg font-bold text-fuchsia-400 font-mono">21 <span class="text-[9px] text-white">PAID</span></p>
+                </div>
+                <div class="glass hud-panel p-3">
+                    <p class="text-[8px] text-slate-500 uppercase tracking-widest">PRO_MODULES</p>
+                    <p class="text-lg font-bold text-cyan-400 font-mono">MIXER / VAULT</p>
+                </div>
+                <div class="glass hud-panel p-3">
+                    <p class="text-[8px] text-slate-500 uppercase tracking-widest">DB_ENGINE</p>
+                    <p class="text-lg font-bold text-brand-primary font-mono">INDEXED_DB</p>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -173,6 +254,153 @@
     <div id="notification" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] px-6 py-4 border border-brand-primary bg-black text-brand-primary font-bold shadow-[0_0_30px_#00ff66] hidden transform transition-all duration-300 uppercase tracking-widest text-xs">
         &gt;&gt;&gt; PROMPT_COPIED_TO_CLIPBOARD
     </div>
+
+    <!-- VIANOČNÝ GAMEPASS TERMINÁL (Iba pred Vianocami a na Vianoce, ZADARMO, každé 2 dni drop, platnosť zľavy 24h) -->
+    <section id="xmas-gamepass-section" class="max-w-7xl mx-auto px-6 pt-10 hidden">
+        <div class="glass hud-panel xmas-glow border-red-500/50 bg-gradient-to-r from-red-950/35 via-brand-card/95 to-emerald-950/35 p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 px-3 py-1 bg-red-600 text-white text-[9px] font-bold tracking-[0.25em] uppercase">
+                FREE // XMAS_EDITION
+            </div>
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-red-400">
+                        <span class="w-2 h-2 bg-red-500 animate-ping"></span>
+                        VIANOČNÝ GAMEPASS TERMINÁL [ZADARMO // KAŽDÉ 2 DNI]
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-black text-white font-sans uppercase tracking-tight">
+                        FREE XMAS <span class="text-brand-primary terminal-glow">DISCOUNT_DROP</span>
+                    </h3>
+                    <p id="xmas-gp-desc" class="text-xs text-slate-300 leading-relaxed">
+                        Exkluzívny bezplatný Vianočný Gamepass! Každé 2 dni získaš špeciálnu vianočnú zľavu na prístupy. Po aktivácii platí zľava presne 24 hodín a následne sa automaticky zruší.
+                    </p>
+                </div>
+
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+                    <div id="xmas-gp-status-box" class="border border-brand-primary/40 bg-black/70 px-4 py-3 text-left lg:text-right">
+                        <p class="text-[8px] text-slate-500 uppercase tracking-widest">GAMEPASS_STATUS</p>
+                        <p id="xmas-gp-status-text" class="text-xs font-bold text-brand-primary tracking-wider uppercase mt-0.5">READY_TO_CLAIM</p>
+                        <p id="xmas-gp-timer" class="text-[10px] text-amber-300 font-mono mt-1 hidden"></p>
+                    </div>
+                    <button id="xmas-gp-claim-btn" onclick="XmasGamepassSystem.claim()" class="bg-gradient-to-r from-red-600 to-emerald-600 hover:from-brand-primary hover:to-brand-primary hover:text-black text-white border border-white/30 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-[0_0_20px_rgba(239,68,68,0.35)]">
+                        CLAIM_FREE_XMAS_PASS [0.00€]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOVÉ FUNKCIE PRE PLATIACICH POUŽÍVATEĽOV (PRO WORKSTATION) -->
+    <section id="pro-workstation" class="max-w-7xl mx-auto px-6 pt-12">
+        <div class="glass hud-panel p-6 md:p-8 border-cyan-500/35 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-cyan-500/20 pb-5 mb-6 gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.25em] text-cyan-400 mb-1">
+                        <span class="w-2 h-2 bg-cyan-400 animate-pulse"></span>
+                        PAYING_USER_EXCLUSIVE_MODULES
+                    </div>
+                    <h2 class="text-2xl font-bold uppercase tracking-wide text-white font-sans cyber-glitch">&gt; PRO_WORKSTATION.EXE</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <span id="pro-tools-badge" class="border border-red-500/50 bg-red-950/30 text-red-400 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest">
+                        [ LOCKED: PLATENÁ FUNKCIA ]
+                    </span>
+                    <button id="btn-export-prompts" onclick="ProFeatures.exportFavorites()" class="border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500 hover:text-black px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest transition disabled:opacity-40">
+                        EXPORT_VAULT.TXT
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lock Overlay alebo Aktívny Mixer -->
+            <div id="pro-tools-locked-notice" class="bg-black/70 border border-red-500/30 p-6 text-center space-y-3">
+                <p class="text-xs text-red-400 font-bold uppercase tracking-[0.2em]">ACCESS_RESTRICTED // VYŽADUJE AKTÍVNE PREDPLATNÉ</p>
+                <p class="text-[11px] text-slate-400 max-w-xl mx-auto">
+                    Odomkni ľubovoľný prístup v sekcii PRÍSTUPY a získaj prístup k: <span class="text-white font-bold">Prompt Fusion Mixeru</span> (spájanie 2 žánrov + BPM & vokály), <span class="text-white font-bold">Trezoru Obľúbených</span> v IndexedDB a <span class="text-white font-bold">Exportu dát</span>.
+                </p>
+                <a href="#pricing" class="inline-block border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-black px-5 py-2 text-[10px] font-bold uppercase tracking-widest transition">
+                    ODOMKNÚŤ PRO_TOOLS
+                </a>
+            </div>
+
+            <div id="pro-tools-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Prompt Fusion Mixer -->
+                <div class="lg:col-span-8 space-y-4 bg-black/50 border border-cyan-500/20 p-5">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xs font-bold text-cyan-400 uppercase tracking-[0.2em]">&gt; PROMPT_FUSION_MIXER</h3>
+                        <span class="text-[9px] text-slate-500 uppercase">HYBRID_GENERATOR</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[9px] text-slate-400 uppercase mb-1.5 tracking-widest">NODE_A (HLAVNÝ ŠTÝL)</label>
+                            <select id="mixer-node-a" class="w-full bg-brand-card border border-brand-primary/40 text-white text-xs p-2.5 outline-none focus:border-cyan-400 font-mono"></select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-400 uppercase mb-1.5 tracking-widest">NODE_B (FÚZIA / AKCENT)</label>
+                            <select id="mixer-node-b" class="w-full bg-brand-card border border-brand-primary/40 text-white text-xs p-2.5 outline-none focus:border-cyan-400 font-mono"></select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[9px] text-slate-400 uppercase mb-1.5 tracking-widest">TEMPO_BPM</label>
+                            <select id="mixer-bpm" class="w-full bg-brand-card border border-slate-700 text-white text-xs p-2 outline-none focus:border-cyan-400">
+                                <option value="">Auto BPM</option>
+                                <option value="100 BPM">100 BPM (Midtempo)</option>
+                                <option value="128 BPM">128 BPM (Club)</option>
+                                <option value="140 BPM">140 BPM (Dubstep/Trap)</option>
+                                <option value="155 BPM">155 BPM (Hard Techno)</option>
+                                <option value="174 BPM">174 BPM (Drum & Bass)</option>
+                                <option value="200+ BPM">200+ BPM (Uptempo)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-400 uppercase mb-1.5 tracking-widest">VOCAL_ENGINE</label>
+                            <select id="mixer-vocal" class="w-full bg-brand-card border border-slate-700 text-white text-xs p-2 outline-none focus:border-cyan-400">
+                                <option value="">Standard / Auto</option>
+                                <option value="Instrumental Only, No Vocals">Pure Instrumental</option>
+                                <option value="Duet, Male and Female Vocals">Male & Female Duet</option>
+                                <option value="Ethereal Female Choir, Heavy Reverb">Atmospheric Choir</option>
+                                <option value="Aggressive Screamed & Distorted Vocals">Cyber Aggressive Vocal</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-400 uppercase mb-1.5 tracking-widest">MASTER_DSP</label>
+                            <select id="mixer-master" class="w-full bg-brand-card border border-slate-700 text-white text-xs p-2 outline-none focus:border-cyan-400">
+                                <option value="V5 Studio Master">V5 Studio Master</option>
+                                <option value="Ultra Low Sub-Bass Boosted, Wall of Sound">Extreme Sub Boost</option>
+                                <option value="Analog Tape Saturation, Wide Stereo">Analog Warmth</option>
+                                <option value="Crystal Clear Mainstage Festival Mix">Festival Peak Master</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <button onclick="ProFeatures.generateMix()" class="flex-1 bg-cyan-500 text-black hover:bg-brand-primary font-bold py-2.5 px-4 text-xs uppercase tracking-widest transition">
+                            SYNTHESIZE_HYBRID_PROMPT
+                        </button>
+                        <button onclick="ProFeatures.copyMixedPrompt()" class="border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-black font-bold py-2.5 px-4 text-xs uppercase tracking-widest transition">
+                            COPY_RESULT
+                        </button>
+                    </div>
+                    <textarea id="mixer-output" readonly rows="2" placeholder=">>> Zvoľ uzly a klikni SYNTHESIZE_HYBRID_PROMPT..." class="w-full bg-black border border-cyan-500/30 p-3 text-[11px] text-brand-primary font-mono outline-none"></textarea>
+                </div>
+
+                <!-- Favorites Vault Summary -->
+                <div class="lg:col-span-4 bg-black/50 border border-brand-primary/20 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xs font-bold text-brand-primary uppercase tracking-[0.2em]">&gt; FAVORITES_VAULT</h3>
+                            <span id="fav-count-badge" class="text-[10px] bg-brand-primary/20 text-brand-primary px-2 py-0.5 font-bold">0 SAVED</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mb-3">Klikni na ikonu <span class="text-amber-400">★</span> pri ľubovoľnom štýle v knižnici pre uloženie do osobného trezoru.</p>
+                        <div id="fav-quick-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-[10px]">
+                            <p class="text-slate-600 italic">&gt; Zatiaľ žiadne uložené uzly...</p>
+                        </div>
+                    </div>
+                    <button onclick="ProFeatures.toggleFavFilter()" id="btn-filter-favs" class="mt-4 w-full border border-amber-400/50 text-amber-300 hover:bg-amber-400 hover:text-black py-2 text-[10px] font-bold uppercase tracking-widest transition">
+                        FILTER: SHOW_FAVORITES_ONLY [OFF]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Knižnica -->
     <section id="library" class="max-w-7xl mx-auto px-6 py-12">
@@ -187,7 +415,7 @@
                 <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-brand-primary">
                     &gt;
                 </span>
-                <input type="text" id="genre-search" oninput="renderLibrary(this.value)" placeholder="SEARCH_GENRE..." class="w-full bg-brand-card/90 border border-brand-primary/50 rounded-none pl-10 pr-4 py-2 text-xs font-mono outline-none focus:border-brand-primary focus:shadow-[0_0_20px_rgba(0,255,102,0.4)] transition-all text-white placeholder-slate-600 uppercase tracking-widest">
+                <input type="text" id="genre-search" oninput="renderLibrary(this.value)" placeholder="SEARCH_GENRE..." class="w-full bg-brand-card/90 border border-brand-primary/50 rounded-none pl-10 pr-4 py-2.5 text-xs font-mono outline-none focus:border-brand-primary focus:shadow-[0_0_20px_rgba(0,255,102,0.4)] transition-all text-white placeholder-slate-600 uppercase tracking-widest">
             </div>
 
             <div class="flex items-center gap-4">
@@ -210,11 +438,12 @@
             <div class="text-center mb-16">
                 <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase tracking-tight text-white font-sans cyber-glitch">&gt;_ODOMKNÚŤ SYSTEM</h2>
                 <p class="text-slate-400 text-sm max-w-md mx-auto">Zvoľte úroveň obídenia (bypass) databázy.</p>
+                <div id="pricing-discount-summary" class="hidden mt-4 inline-block border border-amber-400/50 bg-amber-950/30 px-4 py-1.5 text-[10px] font-bold text-amber-300 uppercase tracking-[0.2em]"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 <!-- Starter Pack -->
-                <div class="pricing-card p-6 flex flex-col justify-between">
+                <div class="pricing-card hud-panel p-6 flex flex-col justify-between">
                     <div>
                         <h3 class="font-bold mb-1 text-slate-500 uppercase text-[10px] tracking-widest">BYPASS_LVL_01</h3>
                         <p class="text-[9px] text-slate-500 mb-4 font-mono">[ Starter Pack ]</p>
@@ -225,7 +454,7 @@
                 </div>
 
                 <!-- Producer -->
-                <div class="pricing-card p-6 border-brand-primary/40 flex flex-col justify-between relative overflow-hidden bg-brand-primary/[0.03]">
+                <div class="pricing-card hud-panel p-6 border-brand-primary/40 flex flex-col justify-between relative overflow-hidden bg-brand-primary/[0.03]">
                     <div class="absolute top-4 -right-12 bg-brand-primary text-black text-[8px] font-bold py-1 px-12 rotate-45 uppercase tracking-widest shadow-[0_0_15px_#00ff66]">RECOMMENDED</div>
                     <div>
                         <h3 class="font-bold mb-1 text-brand-primary uppercase text-[10px] tracking-widest terminal-glow">BYPASS_LVL_02</h3>
@@ -237,7 +466,7 @@
                 </div>
 
                 <!-- Elite VIP -->
-                <div class="pricing-card p-6 border-yellow-500/40 flex flex-col justify-between bg-yellow-950/[0.08]">
+                <div class="pricing-card hud-panel p-6 border-yellow-500/40 flex flex-col justify-between bg-yellow-950/[0.08]">
                     <div>
                         <h3 class="font-bold mb-1 text-yellow-500 uppercase text-[10px] tracking-widest shadow-yellow-500">BYPASS_LVL_03</h3>
                         <p class="text-[9px] text-yellow-500/60 mb-4 font-mono">[ Elite VIP Node ]</p>
@@ -248,7 +477,7 @@
                 </div>
 
                 <!-- Darkness Pass -->
-                <div class="pricing-card p-6 border-red-900/50 flex flex-col justify-between bg-red-950/[0.1]">
+                <div class="pricing-card hud-panel p-6 border-red-900/50 flex flex-col justify-between bg-red-950/[0.1]">
                     <div>
                         <h3 class="font-bold mb-1 text-red-600 uppercase text-[10px] tracking-widest">DARK_SHELL_EXPLOIT</h3>
                         <p class="text-[9px] text-red-400/60 mb-4 font-mono">[ Darkness Pass ]</p>
@@ -259,7 +488,7 @@
                 </div>
 
                 <!-- Ultimate Lifetime -->
-                <div class="pricing-card p-6 border-slate-400/50 flex flex-col justify-between bg-slate-900/[0.3]">
+                <div class="pricing-card hud-panel p-6 border-slate-400/50 flex flex-col justify-between bg-slate-900/[0.3]">
                     <div>
                         <h3 class="font-bold mb-1 text-white uppercase text-[9px] tracking-[0.2em] shadow-white">ROOT_LIFETIME</h3>
                         <p class="text-[9px] text-slate-400 mb-4 font-mono">[ Full Administrator ]</p>
@@ -271,13 +500,13 @@
             </div>
 
             <!-- EXCLUSIVE OMEGA TIER -->
-            <div class="mt-8 pricing-card p-8 border-fuchsia-600/60 flex flex-col justify-between bg-fuchsia-950/[0.15] max-w-xl mx-auto text-center relative overflow-hidden">
+            <div class="mt-8 pricing-card hud-panel hud-panel-omega p-8 border-fuchsia-600/60 flex flex-col justify-between bg-fuchsia-950/[0.15] max-w-xl mx-auto text-center relative overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-r from-fuchsia-600/10 via-transparent to-fuchsia-600/10 pointer-events-none animate-pulse"></div>
                 <div>
                     <h3 class="font-bold mb-2 text-fuchsia-500 uppercase text-[14px] tracking-[0.3em] cyber-glitch" style="text-shadow: 0 0 15px rgba(217,70,239,0.8);">OMEGA_BASS_PROTOCOL</h3>
-                    <p class="text-[10px] text-fuchsia-400/80 mb-6 font-mono">[ 1 Exclusive God-Tier Prompt Database ]</p>
+                    <p class="text-[10px] text-fuchsia-400/80 mb-6 font-mono">[ 21 Exclusive God-Tier Prompt Database + All Pro Tools ]</p>
                     <div id="price-omega" class="text-5xl font-black mb-6 text-white tracking-widest font-mono" style="text-shadow: 0 0 20px rgba(217,70,239,0.5);">573.85€</div>
-                    <p class="text-[10px] text-fuchsia-300 uppercase font-bold bg-fuchsia-900/40 border border-fuchsia-500/50 px-4 py-1.5 inline-block mb-8 shadow-[0_0_15px_rgba(217,70,239,0.4)]">ACCESS: GOD TIER EXTRACT ONLY</p>
+                    <p class="text-[10px] text-fuchsia-300 uppercase font-bold bg-fuchsia-900/40 border border-fuchsia-500/50 px-4 py-1.5 inline-block mb-8 shadow-[0_0_15px_rgba(217,70,239,0.4)]">ACCESS: GOD TIER EXTRACT + FULL VAULT</p>
                 </div>
                 <button id="btn-omega" onclick="openPayment('OMEGA', '573.85€', 36500)" class="w-full border-2 border-fuchsia-500 hover:bg-fuchsia-600 hover:border-fuchsia-400 hover:text-white text-fuchsia-400 py-4 font-bold transition-all duration-300 uppercase text-[13px] tracking-[0.2em]" style="box-shadow: 0 0 25px rgba(217,70,239,0.3), inset 0 0 10px rgba(217,70,239,0.2);">DECRYPT_OMEGA_BASS</button>
             </div>
@@ -286,7 +515,7 @@
 
     <!-- Platobná brána -->
     <div id="payment-modal" class="fixed inset-0 z-[200] items-center justify-center bg-black/98 px-4 hidden">
-        <div class="glass max-w-md w-full p-8 border border-brand-primary animate-fade shadow-[0_0_40px_rgba(0,255,102,0.2)]">
+        <div class="glass hud-panel max-w-md w-full p-8 border border-brand-primary animate-fade shadow-[0_0_40px_rgba(0,255,102,0.2)]">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-xl font-bold uppercase tracking-wider text-brand-primary cyber-glitch">PAYMENT_GATEWAY_SUB_SECURE</h2>
                 <button onclick="closePayment()" class="text-slate-500 hover:text-white p-1 text-sm transition-colors">CLOSE_</button>
@@ -343,11 +572,193 @@
             db = e.target.result; 
             PremiumSystem.init();
             PricingSystem.init();
+            XmasGamepassSystem.init();
+            ProFeatures.init();
+        };
+
+        // --- SKRYTÝ KALENDÁROVÝ SYSTÉM ZLIAV (SVIATKY A SVETOVÉ UDALOSTI) ---
+        const EventDiscountSystem = {
+            // Skrytý interný kalendár udalostí (mesiac 1-12, deň od-do)
+            _hiddenCalendar: [
+                { id: 'NEW_YEAR', name: 'NOVÝ ROK // CYBER_RESET', start: [12, 31], end: [12, 31], discount: 25 },
+                { id: 'NEW_YEAR_JAN', name: 'NOVÝ ROK // CYBER_RESET', start: [1, 1], end: [1, 2], discount: 25 },
+                { id: 'VALENTINE', name: 'VALENTÍN // HEARTBEAT_SYNC', start: [2, 13], end: [2, 15], discount: 15 },
+                { id: 'EASTER', name: 'VEĽKÁ NOC // SPRING_OVERCLOCK', start: [4, 1], end: [4, 7], discount: 20 },
+                { id: 'EARTH_DAY', name: 'SVETOVÝ DEŇ ZEME // ECO_FREQ', start: [4, 22], end: [4, 22], discount: 15 },
+                { id: 'WORLD_MUSIC', name: 'SVETOVÝ DEŇ HUDBY // AUDIO_APEX', start: [6, 21], end: [6, 21], discount: 30 },
+                { id: 'FESTIVAL_PEAK', name: 'FESTIVALOVÁ SEZÓNA // MAINSTAGE', start: [7, 15], end: [7, 20], discount: 20 },
+                { id: 'HALLOWEEN', name: 'HALLOWEEN // DARKNESS_AWAKENING', start: [10, 29], end: [11, 1], discount: 25 },
+                { id: 'BLACK_FRIDAY', name: 'BLACK FRIDAY // OVERRIDE', start: [11, 27], end: [11, 29], discount: 35 },
+                { id: 'CYBER_MONDAY', name: 'CYBER MONDAY // MATRIX_DROP', start: [11, 30], end: [11, 30], discount: 35 },
+                { id: 'XMAS_SEASON', name: 'PREDVIANOČNÉ & VIANOČNÉ SVIATKY', start: [11, 25], end: [12, 26], discount: 20 }
+            ],
+
+            getActiveEvent(nowDate = new Date()) {
+                const m = nowDate.getMonth() + 1;
+                const d = nowDate.getDate();
+                const currentVal = m * 100 + d;
+
+                let bestEvent = null;
+                for (const ev of this._hiddenCalendar) {
+                    const startVal = ev.start[0] * 100 + ev.start[1];
+                    const endVal = ev.end[0] * 100 + ev.end[1];
+                    if (currentVal >= startVal && currentVal <= endVal) {
+                        if (!bestEvent || ev.discount > bestEvent.discount) {
+                            bestEvent = ev;
+                        }
+                    }
+                }
+                return bestEvent;
+            },
+
+            isChristmasWindow(nowDate = new Date()) {
+                const m = nowDate.getMonth() + 1;
+                const d = nowDate.getDate();
+                const currentVal = m * 100 + d;
+                // Pred Vianocami a na Vianoce: 25. november - 26. december
+                return currentVal >= 1125 && currentVal <= 1226;
+            }
+        };
+
+        // --- VIANOČNÝ GAMEPASS (ZADARMO, KAŽDÉ 2 DNI DROP, ZĽAVA PO 24H ZRUŠENÁ) ---
+        const XmasGamepassSystem = {
+            DROP_COOLDOWN_MS: 48 * 60 * 60 * 1000, // 2 dni
+            ACTIVE_DURATION_MS: 24 * 60 * 60 * 1000, // 24 hodín platnosť zľavy
+            currentDiscount: 0,
+            state: null,
+            ticker: null,
+
+            async init() {
+                if (!db) return;
+                this.state = await this.getState();
+                await this.evaluate();
+                if (!this.ticker) {
+                    this.ticker = setInterval(() => this.evaluate(), 1000);
+                }
+            },
+
+            getState() {
+                return new Promise((resolve) => {
+                    const tx = db.transaction([STORE_NAME], 'readonly');
+                    const req = tx.objectStore(STORE_NAME).get('xmas_gamepass');
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            },
+
+            saveState(data) {
+                return new Promise((resolve) => {
+                    const tx = db.transaction([STORE_NAME], 'readwrite');
+                    const req = tx.objectStore(STORE_NAME).put({ id: 'xmas_gamepass', ...data });
+                    tx.oncomplete = () => resolve();
+                    req.onerror = () => resolve();
+                });
+            },
+
+            async evaluate() {
+                const section = document.getElementById('xmas-gamepass-section');
+                const isXmas = EventDiscountSystem.isChristmasWindow();
+
+                if (!isXmas) {
+                    section.classList.add('hidden');
+                    if (this.currentDiscount !== 0) {
+                        this.currentDiscount = 0;
+                        PricingSystem.refreshDisplay();
+                    }
+                    return;
+                }
+
+                section.classList.remove('hidden');
+                const now = Date.now();
+                const statusEl = document.getElementById('xmas-gp-status-text');
+                const timerEl = document.getElementById('xmas-gp-timer');
+                const btnEl = document.getElementById('xmas-gp-claim-btn');
+
+                let newDiscount = 0;
+
+                if (this.state && now < this.state.activeUntil) {
+                    // Zľava je aktívna (beží 24h okno)
+                    newDiscount = this.state.discount;
+                    const leftMs = this.state.activeUntil - now;
+                    statusEl.textContent = `AKTÍVNY PASS: -${newDiscount}% EXTRA (${this.state.code})`;
+                    statusEl.className = 'text-xs font-bold text-brand-primary tracking-wider uppercase mt-0.5';
+                    timerEl.textContent = `ZĽAVA VYPRŠÍ ZA: ${this.formatMs(leftMs)}`;
+                    timerEl.classList.remove('hidden');
+                    btnEl.disabled = true;
+                    btnEl.textContent = 'PASS_ACTIVE_24H';
+                    btnEl.className = 'bg-brand-primary/20 text-brand-primary border border-brand-primary px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] cursor-not-allowed';
+                } else if (this.state && now >= this.state.activeUntil && now < this.state.nextDropAt) {
+                    // 24h zľava vypršala -> zrušená, čaká sa do konca 2-dňového intervalu
+                    newDiscount = 0;
+                    if (!this.state.expiredNotified) {
+                        this.state.expiredNotified = true;
+                        await this.saveState(this.state);
+                        PremiumSystem.showExpiredNotification("VIANOČNÝ GAMEPASS: 24-HODINOVÁ ZĽAVA BOLA ZRUŠENÁ. ĎALŠÍ DROP O 2 DNI OD POSLEDNEJ AKTIVÁCIE.");
+                    }
+                    const waitMs = this.state.nextDropAt - now;
+                    statusEl.textContent = 'ZĽAVA ZRUŠENÁ (24H LIMIT)';
+                    statusEl.className = 'text-xs font-bold text-amber-400 tracking-wider uppercase mt-0.5';
+                    timerEl.textContent = `ĎALŠÍ FREE GAMEPASS ZA: ${this.formatMs(waitMs)}`;
+                    timerEl.classList.remove('hidden');
+                    btnEl.disabled = true;
+                    btnEl.textContent = 'WAITING_2_DAY_DROP';
+                    btnEl.className = 'bg-slate-900 text-slate-500 border border-slate-700 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] cursor-not-allowed';
+                } else {
+                    // Pripravený na vyzdvihnutie zadarmo
+                    newDiscount = 0;
+                    statusEl.textContent = 'NOVÝ VIANOČNÝ DROP DOSTUPNÝ!';
+                    statusEl.className = 'text-xs font-bold text-brand-primary tracking-wider uppercase mt-0.5 animate-pulse';
+                    timerEl.textContent = 'CENA: 0.00€ (ZADARMO) // TRVANIE ZĽAVY: 24H';
+                    timerEl.classList.remove('hidden');
+                    btnEl.disabled = false;
+                    btnEl.textContent = 'CLAIM_FREE_XMAS_PASS [0.00€]';
+                    btnEl.className = 'bg-gradient-to-r from-red-600 to-emerald-600 hover:from-brand-primary hover:to-brand-primary hover:text-black text-white border border-white/30 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-[0_0_20px_rgba(239,68,68,0.35)] cursor-pointer';
+                }
+
+                if (newDiscount !== this.currentDiscount) {
+                    this.currentDiscount = newDiscount;
+                    PricingSystem.refreshDisplay();
+                }
+            },
+
+            async claim() {
+                if (!EventDiscountSystem.isChristmasWindow()) return;
+                const now = Date.now();
+                if (this.state && now < this.state.nextDropAt) return;
+
+                const tiers = [15, 20, 25, 30];
+                const dropCount = (this.state?.dropCount || 0) + 1;
+                const discount = tiers[(dropCount - 1) % tiers.length];
+                const code = `XMAS-GP-${String(dropCount).padStart(2, '0')}`;
+
+                this.state = {
+                    dropCount,
+                    discount,
+                    code,
+                    claimedAt: now,
+                    activeUntil: now + this.ACTIVE_DURATION_MS,
+                    nextDropAt: now + this.DROP_COOLDOWN_MS,
+                    expiredNotified: false
+                };
+
+                await this.saveState(this.state);
+                await this.evaluate();
+                PremiumSystem.showExpiredNotification(`VIANOČNÝ GAMEPASS [${code}] AKTIVOVANÝ ZADARMO! EXTRA ZĽAVA -${discount}% PLATÍ PRESNE 24 HODÍN.`);
+            },
+
+            formatMs(ms) {
+                const totalSec = Math.max(0, Math.floor(ms / 1000));
+                const h = Math.floor(totalSec / 3600);
+                const m = Math.floor((totalSec % 3600) / 60);
+                const s = totalSec % 60;
+                return `${String(h).padStart(2, '0')}h:${String(m).padStart(2, '0')}m:${String(s).padStart(2, '0')}s`;
+            }
         };
 
         const PricingSystem = {
             SIX_MONTHS_MS: 182.5 * 24 * 60 * 60 * 1000,
             INCREASE_FACTOR: 1.15,
+            currentBasePrices: null,
             
             defaultPrices: {
                 STARTER: 4.99,
@@ -381,6 +792,7 @@
                             }
                         }
                     }
+                    this.currentBasePrices = pricingData.prices;
                     this.updateUI(pricingData.prices);
                 } catch (e) {
                     console.error("Pricing System Error:", e);
@@ -417,20 +829,67 @@
                 });
             },
 
-            updateUI(prices) {
-                document.getElementById('price-starter').textContent = prices.STARTER.toFixed(2) + '€';
-                document.getElementById('price-producer').textContent = prices.PRODUCER.toFixed(2) + '€';
-                document.getElementById('price-elite').textContent = prices.ELITE.toFixed(2) + '€';
-                document.getElementById('price-darkness').textContent = prices.DARKNESS.toFixed(2) + '€';
-                document.getElementById('price-ultimate').textContent = prices.ULTIMATE.toFixed(2) + '€';
-                document.getElementById('price-omega').textContent = prices.OMEGA.toFixed(2) + '€';
+            getCombinedDiscount() {
+                const activeEvent = EventDiscountSystem.getActiveEvent();
+                const eventDisc = activeEvent ? activeEvent.discount : 0;
+                const gpDisc = XmasGamepassSystem.currentDiscount || 0;
+                // Kombinovaná zľava (udalosť + bezplatný Vianočný Gamepass), max 65%
+                const total = Math.min(65, eventDisc + gpDisc);
+                return { total, eventDisc, gpDisc, activeEvent };
+            },
 
-                document.getElementById('btn-starter').setAttribute('onclick', `openPayment('STARTER', '${prices.STARTER.toFixed(2)}€', 30)`);
-                document.getElementById('btn-producer').setAttribute('onclick', `openPayment('PRODUCER', '${prices.PRODUCER.toFixed(2)}€', 30)`);
-                document.getElementById('btn-elite').setAttribute('onclick', `openPayment('ELITE', '${prices.ELITE.toFixed(2)}€', 30)`);
-                document.getElementById('btn-darkness').setAttribute('onclick', `openPayment('DARKNESS', '${prices.DARKNESS.toFixed(2)}€', 365)`);
-                document.getElementById('btn-ultimate').setAttribute('onclick', `openPayment('ULTIMATE', '${prices.ULTIMATE.toFixed(2)}€', 36500)`);
-                document.getElementById('btn-omega').setAttribute('onclick', `openPayment('OMEGA', '${prices.OMEGA.toFixed(2)}€', 36500)`);
+            refreshDisplay() {
+                if (this.currentBasePrices) {
+                    this.updateUI(this.currentBasePrices);
+                }
+            },
+
+            updateUI(prices) {
+                const { total, eventDisc, gpDisc, activeEvent } = this.getCombinedDiscount();
+                const factor = 1 - (total / 100);
+
+                // Aktualizácia event bannerov
+                const eventBanner = document.getElementById('event-discount-banner');
+                const eventBannerText = document.getElementById('event-banner-text');
+                const heroPill = document.getElementById('hero-discount-pill');
+                const heroPillVal = document.getElementById('hero-discount-val');
+                const pricingSummary = document.getElementById('pricing-discount-summary');
+
+                if (total > 0) {
+                    let parts = [];
+                    if (activeEvent) parts.push(`${activeEvent.name} (-${eventDisc}%)`);
+                    if (gpDisc > 0) parts.push(`VIANOČNÝ GAMEPASS (-${gpDisc}%)`);
+                    const descText = `${parts.join(' + ')} ::: CELKOVÁ ZĽAVA -${total}%`;
+                    eventBannerText.textContent = descText;
+                    eventBanner.classList.remove('hidden');
+                    heroPill.classList.remove('hidden');
+                    heroPillVal.textContent = `-${total}%`;
+                    pricingSummary.textContent = `AKTÍVNA ZĽAVA: -${total}% (${parts.join(' + ')})`;
+                    pricingSummary.classList.remove('hidden');
+                } else {
+                    eventBanner.classList.add('hidden');
+                    heroPill.classList.add('hidden');
+                    pricingSummary.classList.add('hidden');
+                }
+
+                const applyPrice = (elId, btnId, planKey, days) => {
+                    const base = prices[planKey];
+                    const finalVal = parseFloat((base * factor).toFixed(2));
+                    const el = document.getElementById(elId);
+                    if (total > 0) {
+                        el.innerHTML = `<span class="block text-xs text-slate-500 line-through font-normal">${base.toFixed(2)}€</span><span>${finalVal.toFixed(2)}€</span> <span class="text-[10px] text-amber-300 align-middle">-${total}%</span>`;
+                    } else {
+                        el.textContent = base.toFixed(2) + '€';
+                    }
+                    document.getElementById(btnId).setAttribute('onclick', `openPayment('${planKey}', '${finalVal.toFixed(2)}€', ${days})`);
+                };
+
+                applyPrice('price-starter', 'btn-starter', 'STARTER', 30);
+                applyPrice('price-producer', 'btn-producer', 'PRODUCER', 30);
+                applyPrice('price-elite', 'btn-elite', 'ELITE', 30);
+                applyPrice('price-darkness', 'btn-darkness', 'DARKNESS', 365);
+                applyPrice('price-ultimate', 'btn-ultimate', 'ULTIMATE', 36500);
+                applyPrice('price-omega', 'btn-omega', 'OMEGA', 36500);
             }
         };
 
@@ -497,7 +956,7 @@
                 if (!notif) {
                     notif = document.createElement('div');
                     notif.id = 'expired-notification';
-                    notif.className = 'fixed top-24 left-1/2 -translate-x-1/2 z-[200] px-8 py-5 border border-brand-primary bg-black text-brand-primary font-bold shadow-[0_0_30px_#00ff66] uppercase tracking-widest text-xs transition-all duration-500 text-center animate-fade';
+                    notif.className = 'fixed top-24 left-1/2 -translate-x-1/2 z-[200] px-8 py-5 border border-brand-primary bg-black text-brand-primary font-bold shadow-[0_0_30px_#00ff66] uppercase tracking-widest text-xs transition-all duration-500 text-center animate-fade max-w-lg';
                     document.body.appendChild(notif);
                 }
                 notif.innerHTML = `<span class="block text-white mb-2 text-[9px] tracking-[0.25em]">&gt;&gt; SYSTEM_ALERT_LOG</span>${msg}`;
@@ -505,6 +964,188 @@
                 setTimeout(() => {
                     notif.style.display = 'none';
                 }, 7000);
+            }
+        };
+
+        // --- NOVÉ FUNKCIE PRE PLATIACICH POUŽÍVATEĽOV ---
+        const ProFeatures = {
+            favorites: [],
+            favFilterOnly: false,
+            currentPlan: null,
+
+            async init() {
+                if (!db) return;
+                this.favorites = await this.loadFavorites();
+                this.populateMixerSelects();
+                this.renderFavoritesQuickList();
+                this.syncLockState();
+            },
+
+            loadFavorites() {
+                return new Promise((resolve) => {
+                    const tx = db.transaction([STORE_NAME], 'readonly');
+                    const req = tx.objectStore(STORE_NAME).get('user_favorites');
+                    req.onsuccess = () => resolve(req.result?.keys || []);
+                    req.onerror = () => resolve([]);
+                });
+            },
+
+            saveFavorites() {
+                return new Promise((resolve) => {
+                    const tx = db.transaction([STORE_NAME], 'readwrite');
+                    tx.objectStore(STORE_NAME).put({ id: 'user_favorites', keys: this.favorites });
+                    tx.oncomplete = () => resolve();
+                });
+            },
+
+            syncLockState(planName = null) {
+                if (planName) this.currentPlan = planName;
+                const badge = document.getElementById('pro-tools-badge');
+                const lockedNotice = document.getElementById('pro-tools-locked-notice');
+                const panel = document.getElementById('pro-tools-panel');
+                const exportBtn = document.getElementById('btn-export-prompts');
+
+                if (window.isProActive) {
+                    badge.textContent = `[ UNLOCKED: ${this.currentPlan || 'PRO'} ]`;
+                    badge.className = 'border border-brand-primary/50 bg-brand-primary/15 text-brand-primary px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest';
+                    lockedNotice.classList.add('hidden');
+                    panel.classList.remove('hidden');
+                    exportBtn.disabled = false;
+                    this.populateMixerSelects();
+                } else {
+                    badge.textContent = '[ LOCKED: PLATENÁ FUNKCIA ]';
+                    badge.className = 'border border-red-500/50 bg-red-950/30 text-red-400 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest';
+                    lockedNotice.classList.remove('hidden');
+                    panel.classList.add('hidden');
+                    exportBtn.disabled = true;
+                }
+            },
+
+            populateMixerSelects() {
+                const selA = document.getElementById('mixer-node-a');
+                const selB = document.getElementById('mixer-node-b');
+                if (!selA || !selB) return;
+
+                const isOmegaOwner = this.currentPlan === 'OMEGA';
+                const keys = Object.keys(fullPrompts).filter(k => isOmegaOwner || !isOmegaKey(k));
+                const prevA = selA.value;
+                const prevB = selB.value;
+
+                const optionsHtml = keys.map(k => `<option value="${k.replace(/"/g, '&quot;')}">${k}</option>`).join('');
+                selA.innerHTML = optionsHtml;
+                selB.innerHTML = optionsHtml;
+
+                if (prevA && keys.includes(prevA)) selA.value = prevA;
+                if (prevB && keys.includes(prevB)) selB.value = prevB;
+                else if (keys.length > 1) selB.selectedIndex = 1;
+            },
+
+            generateMix() {
+                if (!window.isProActive) return;
+                const keyA = document.getElementById('mixer-node-a').value;
+                const keyB = document.getElementById('mixer-node-b').value;
+                const bpm = document.getElementById('mixer-bpm').value;
+                const vocal = document.getElementById('mixer-vocal').value;
+                const master = document.getElementById('mixer-master').value;
+
+                const pA = fullPrompts[keyA] || '';
+                const pB = fullPrompts[keyB] || '';
+                const mergedTokens = [...new Set([
+                    ...pA.split(',').map(s => s.trim()),
+                    ...pB.split(',').map(s => s.trim()),
+                    bpm,
+                    vocal,
+                    master
+                ].filter(Boolean))];
+
+                document.getElementById('mixer-output').value = mergedTokens.join(', ');
+            },
+
+            copyMixedPrompt() {
+                const out = document.getElementById('mixer-output').value;
+                if (!out) return;
+                navigator.clipboard?.writeText(out).catch(() => {});
+                const temp = document.createElement('textarea');
+                temp.value = out;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+
+                const notif = document.getElementById('notification');
+                notif.className = "fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] px-6 py-4 border border-cyan-400 bg-black text-cyan-400 font-bold shadow-[0_0_30px_#22d3ee] transform transition-all duration-300 uppercase tracking-widest text-xs";
+                notif.innerHTML = "&gt;&gt;&gt; HYBRID_PROMPT_COPIED";
+                notif.classList.remove('hidden');
+                setTimeout(() => notif.classList.add('hidden'), 2000);
+            },
+
+            async toggleFavorite(event, key) {
+                event.stopPropagation();
+                if (!window.isProActive) {
+                    document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+                const idx = this.favorites.indexOf(key);
+                if (idx >= 0) {
+                    this.favorites.splice(idx, 1);
+                } else {
+                    this.favorites.push(key);
+                }
+                await this.saveFavorites();
+                this.renderFavoritesQuickList();
+                renderLibrary(document.getElementById('genre-search').value);
+            },
+
+            renderFavoritesQuickList() {
+                const listEl = document.getElementById('fav-quick-list');
+                const badgeEl = document.getElementById('fav-count-badge');
+                if (!listEl || !badgeEl) return;
+
+                badgeEl.textContent = `${this.favorites.length} SAVED`;
+                if (this.favorites.length === 0) {
+                    listEl.innerHTML = '<p class="text-slate-600 italic">&gt; Zatiaľ žiadne uložené uzly...</p>';
+                    return;
+                }
+                listEl.innerHTML = this.favorites.map(k => `
+                    <div onclick="handleStyleClick('${k.replace(/'/g, "\\'")}')" class="flex justify-between items-center bg-brand-card border border-brand-primary/20 hover:border-brand-primary px-2.5 py-1.5 cursor-pointer transition">
+                        <span class="text-white truncate pr-2">${k}</span>
+                        <span class="text-brand-primary text-[9px] shrink-0">[COPY]</span>
+                    </div>
+                `).join('');
+            },
+
+            toggleFavFilter() {
+                this.favFilterOnly = !this.favFilterOnly;
+                const btn = document.getElementById('btn-filter-favs');
+                btn.textContent = `FILTER: SHOW_FAVORITES_ONLY [${this.favFilterOnly ? 'ON' : 'OFF'}]`;
+                btn.className = this.favFilterOnly
+                    ? 'mt-4 w-full bg-amber-400 text-black border border-amber-400 py-2 text-[10px] font-bold uppercase tracking-widest transition'
+                    : 'mt-4 w-full border border-amber-400/50 text-amber-300 hover:bg-amber-400 hover:text-black py-2 text-[10px] font-bold uppercase tracking-widest transition';
+                renderLibrary(document.getElementById('genre-search').value);
+            },
+
+            exportFavorites() {
+                if (!window.isProActive) return;
+                const isOmegaOwner = this.currentPlan === 'OMEGA';
+                const targetKeys = this.favorites.length > 0
+                    ? this.favorites.filter(k => isOmegaOwner || !isOmegaKey(k))
+                    : Object.keys(fullPrompts).filter(k => isOmegaOwner || !isOmegaKey(k));
+
+                const lines = [
+                    '=== MUSICAL UNIVERSE // PRO_VAULT EXPORT ===',
+                    `PLAN: ${this.currentPlan || 'PRO'} | DATE: ${new Date().toLocaleString('sk-SK')}`,
+                    `COUNT: ${targetKeys.length} NODES`,
+                    '=============================================\n',
+                    ...targetKeys.map(k => `[${k}]\n${fullPrompts[k]}\n`)
+                ];
+
+                const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `musical_universe_vault_${Date.now()}.txt`;
+                a.click();
+                URL.revokeObjectURL(url);
             }
         };
 
@@ -791,8 +1432,31 @@
             "Pirate Metal (Folk)": "Pirate Metal, Folk Metal, Sea Shanties, Accordion, Drinking Songs, Heavy",
             "Nordic Ritual Folk": "Nordic Ritual Folk, Shamanic Drums, Throat Singing, Ancient Runes, Pagan Atmosphere",
             "Slavic Dark Folk": "Slavic Dark Folk, Eastern European Traditions, Melancholic, Acoustic, Mystical",
-            // EXCLUSIVE OMEGA PROMPT
-            "Omega Extreme Bass Duet (EXCLUSIVE)": "Extreme Bass Boosted, Heavy Sub Bass, Earth-Shattering Festival Bass, Aggressive Bassline, Duet, Male Vocal, Female Vocal, Mainstage Peak Time Techno, Hard Hitting Kick, Industrial Drops, Extended Mix, Ultra Low Frequency, Wall of Sound, Massive Sub-Woofer Pressure"
+
+            // EXCLUSIVE OMEGA PROMPT (PÔVODNÝ)
+            "Omega Extreme Bass Duet (EXCLUSIVE)": "Extreme Bass Boosted, Heavy Sub Bass, Earth-Shattering Festival Bass, Aggressive Bassline, Duet, Male Vocal, Female Vocal, Mainstage Peak Time Techno, Hard Hitting Kick, Industrial Drops, Extended Mix, Ultra Low Frequency, Wall of Sound, Massive Sub-Woofer Pressure",
+
+            // 20 NOVÝCH PREPRACOVANÝCH PLATENÝCH OMEGA ŠTÝLOV (GOD TIER)
+            "Omega Sub-Zero Tectonic Bass (GOD TIER)": "Tectonic Sub-Bass, 28Hz Ultra-Low Sine Saturation, Surgical Sidechain Compression, Glacial Industrial Pads, Metallic Foley Percussion, Massive Mainstage Drop, Crisp Transient Punch, Dark Cavernous Reverb, V5 Pro God-Tier Master",
+            "Omega Hyper-Dimensional Neurofunk (GOD TIER)": "Hyper-Complex Neurofunk, 174 BPM, Morphing FM Reese Basslines, Razor-Sharp Mechanical Breakbeats, Micro-Edited Snare Rolls, Sci-Fi Dystopian Atmosphere, Multi-Band Distortion, Wide Stereo Modulation, Ultra-Clean Low-End Separation, V5 Pro Master",
+            "Omega Cyber-Industrial Apocalypse (GOD TIER)": "Cyber-Industrial Metal Hybrid, 138 BPM, Down-Tuned 8-String Djent Guitars, Hydraulic Piston Drums, Screamed Cybernetic Vocals, Distorted Analog Synth Bass, Apocalyptic Brass Swells, Massive Arena Distortion, V5 Pro",
+            "Omega Nuclear Tearout Core (GOD TIER)": "Nuclear Tearout Dubstep, 150 BPM, Layered Machine-Gun Bass Hits, Extreme Wavefolder Distortion, Shattering Glass Transients, Half-Time Crushing Snare, Cinematic Horror Build-Up, Maximum Loudness Mastering, V5 Pro",
+            "Omega Quantum Acid Techno (GOD TIER)": "Quantum Hard Acid Techno, 152 BPM, Dual Overdriven TB-303 Resonant Squelches, Hammering Industrial Rumble Kick, Warehouse Reverb Tails, Hypnotic Polyrhythmic Hi-Hats, Dark Warehouse Peak-Time Energy, V5 Pro",
+            "Omega Abyssal Doomstep Protocol (GOD TIER)": "Abyssal Doomstep, 140 BPM, Subterranean 808 Roars, Cathedral Organ Chords, Slow Crushing Half-Time Grooves, Whispered Occult Choirs, Heavy Tape Saturation, Ominous Tension Drops, V5 Pro",
+            "Omega Solar Flare Hardstyle (GOD TIER)": "Solar Flare Raw-Euphoric Hardstyle, 158 BPM, Laser-Gated Reverse Bass Kicks, Anthemic Supersaw Leads, Pitch-Shifted Screech Drops, Orchestral Choir Breakdown, Arena Festival Acoustics, V5 Pro",
+            "Omega Astral Phonk Overdrive (GOD TIER)": "Astral Drift Phonk, 132 BPM, Overdriven Memphis Cowbell Arpeggios, Clipping 808 Sub-Bass, Chopped & Screwed Vintage Vocal Loops, Atmospheric Synthwave Pads, Aggressive Sidechained Kick, V5 Pro",
+            "Omega Obsidian Dark Trap Symphony (GOD TIER)": "Obsidian Dark Trap, 136 BPM, Full Symphonic Dark Strings, Sliding Triple-Layered 808s, Crisp Staccato Hi-Hat Rolls, Haunting Solo Soprano Vocal, Heavy Sub-Bass Pressure, Cinematic Trailer Mix, V5 Pro",
+            "Omega Velocity Uptempo 220 (GOD TIER)": "Velocity Uptempo Hardcore, 220 BPM, Piezo-Distorted Crunch Kicks, High-Octane Rave Stabs, Adrenaline-Fueled Snare Fills, Filtered Vocal Chops, Relentless Warehouse Energy, Brickwall Sub-Control, V5 Pro",
+            "Omega Bio-Mechanical EBM Anthem (GOD TIER)": "Bio-Mechanical EBM, 126 BPM, Analog Sequenced Saw Bassline, Commanding Baritone Vocals, Metallic Anvil Clangs, Cold Darkwave Synth Leads, Relentless Four-on-the-Floor Drive, Club-Ready Master, V5 Pro",
+            "Omega Void-Walker Dark Ambient Sub (GOD TIER)": "Void-Walker Sub-Ambient, 65 BPM, Deep Infrasonic Drone Layers, Bowed Cello Harmonics, Infinite Shimmer Reverb, Distant Sonar Pings, Psychological Tension Soundscape, Binaural Stereo Depth, V5 Pro",
+            "Omega Plasma Glitch-Bass Matrix (GOD TIER)": "Plasma Glitch-Bass, 145 BPM, Granular Chopped Bass Stabs, Stuttering IDM Percussion, Hyper-Processed Harmonic Vocoders, Bright Cyberpunk Synth Plucks, Dynamic Tempo Shifts, Studio Master Clarity, V5 Pro",
+            "Omega Titan Hybrid Orchestral Bass (GOD TIER)": "Titan Hybrid Bass, 140 BPM, Massive Hans-Zimmer Style Brass Horn Blasts, Taiko War Drums, Filthy Dubstep Growl Drops, Epic Choir Staccatos, IMAX Surround Soundstage, Ultra-Deep Sub Layer, V5 Pro",
+            "Omega Neon-Noir Cyberpunk Bassline (GOD TIER)": "Neon-Noir Bassline House, 134 BPM, Rain-Soaked Blade Runner Synth Pads, Wobbly UK Bassline Drop, Crisp Garage Skippy Hats, Sultry Female Vocal Hooks, Analog Warmth & Sub Punch, V5 Pro",
+            "Omega Inferno Death-Rap Guillotine (GOD TIER)": "Inferno Death-Metal Trap, 148 BPM, Guttural Trap-Metal Screams, Blown-Out 808 Distortion, Heavy Slamming Guitar Chugs, Fast Double-Kick Percussion, Unforgiving Dark Energy, Aggressive Limiter Master, V5 Pro",
+            "Omega Zenith Melodic Color-Bass (GOD TIER)": "Zenith Color-Bass, 150 BPM, Spectral Resonator Chords, Lush Future-Bass Supersaws, Harmonized Sub-Bass Drops, Sparkling Chiptune Arpeggios, Euphoric Vocal Chops, Ultra-Wide Stereo Field, V5 Pro",
+            "Omega Goliath UK Drill 808 Engine (GOD TIER)": "Goliath UK Drill, 142 BPM, Triple-Octave Sliding 808s, Detuned Horror Piano Chords, Razor-Sharp Counter Snares, Deep Menacing Choir Pads, Heavy Sub-Woofer Saturation, Street-Dark London Atmosphere, V5 Pro",
+            "Omega Chronos Hi-Tech Psy-Reactor (GOD TIER)": "Chronos Hi-Tech Psytrance, 190 BPM, Quantum Rolling Bassline, Alien FM Squelches, Hyper-Speed Melodic Arpeggios, Time-Stretched Glitch FX, Fractal Psychedelic Transitions, Crystal-Clear Highs, V5 Pro",
+            "Omega Singularity Final Boss Rave (GOD TIER)": "Singularity Final Boss Rave, 165 BPM, Hard Techno Kicks Fused with Neurofunk Bass, Symphonic Pipe Organ, Dual Screamed & Operatic Vocals, Chaos Acid Leads, Ultimate Mainstage Finale Drop, V5 Pro God-Tier Master"
         };
 
         const categories = [
@@ -801,9 +1465,39 @@
             { name: "3. ATMOSFÉRICKÉ & EXPERIMENTÁLNE (PREMIUM)", keys: ["Vaporwave", "Synthwave", "Cyberpunk Synthwave", "Outrun (High Speed)", "Darkwave Synthpop", "Coldwave (Mechanical)", "Lofi Hip Hop", "Ambient", "Post-Rock (Cinematic Epic)", "Shoegaze (Loud)", "Chillwave", "Trip Hop", "Minimalism", "Dark Jazz (Cinematic)", "Post-Punk (Goth Rock)", "Krautrock (Motorik Beat)", "New Age (Meditative Ambient)", "Dream Pop (Hazy, Ethereal)", "Lo-Fi Indie (Bedroom Pop)", "Jazz Fusion (Complex Harmony)", "Psychill (Spiritual)", "Psybient (Trippy)", "Dub Ambient (Spacey)", "Minimalist Piano (Dark)", "Ethereal Wave (Angelic)", "Drone Metal (Extremely Slow Drones)", "Post-Metal (Atmospheric Sludge)", "Noise Rock (Dissonant, Feedback)", "Baroque Pop", "Chiptune (8-bit Soundtrack)", "Stoner Rock (Fuzzed)"] },
             { name: "4. POP, URBAN & WORLD (PREMIUM)", keys: ["Mainstream Pop (Custom)", "Melodic Pop Ballad (New Pop Model)", "Hip Hop (Golden Era)", "GTA San Andreas Style (West Coast G-Funk)", "Future R&B (Vocal Focused)", "Neo-Soul (Smooth & Groovy)", "Synth Pop (80s Aesthetic)", "Symphonic Metal (Opera Vocals)", "Aggressive Afro-Trap", "Baile Funk (Favela)", "Funk Ostentacao (Luxury)", "Batida (Aggressive Afro)", "Gqom (Dark Durban House)", "Amapiano (Deep & Jazzy)", "Chicano Rap (Old School)", "Latin Trap (Aggressive)", "Reggaeton Flow (Classic)", "K-Pop Hip Hop (Aggressive)", "K-R&B (Smooth)", "J-Pop Rock (High Energy)", "Kawaii Metal (Babymetal Style)", "Afro House (Tribal Percussion)", "Bollywood Pop (Indian Cinematic)", "Latin Pop (Reggaeton & Pop Fusion)", "Samba (Modern)", "Flamenco (Modern Fusion)", "Celtic Dark Folk", "Steampunk Opera (Victorian Tech)"] },
             { name: "5. KOLEKCIE & HOLIDAY (PREMIUM)", keys: ["Christmas Pop (Holiday Ballad)", "Trap Christmas (Dark Christmas)", "Acoustic Christmas Jazz (Comfortable Tone)", "Eurodance 90s (High Energy)", "Opera (Dramatic)", "Trailer Music (Epic Impact)", "Cyber-Orchestral Hybrid", "Crunkcore (Screamo & Rap)", "Mathcore (Complex Rhythm)", "Digital Hardcore (Chaos)", "Viking Metal (Epic Sagas)", "Pirate Metal (Folk)", "Nordic Ritual Folk", "Slavic Dark Folk"] },
-            // NOVÁ OMEGA KATEGÓRIA
-            { name: "6. OMEGA EXCLUSIVE TIER (GOD BASS)", keys: ["Omega Extreme Bass Duet (EXCLUSIVE)"] }
+            // NOVÁ ROZŠÍRENÁ OMEGA KATEGÓRIA (1 pôvodný + 20 nových platených Omega štýlov)
+            {
+                name: "6. OMEGA EXCLUSIVE TIER (GOD BASS)",
+                keys: [
+                    "Omega Extreme Bass Duet (EXCLUSIVE)",
+                    "Omega Sub-Zero Tectonic Bass (GOD TIER)",
+                    "Omega Hyper-Dimensional Neurofunk (GOD TIER)",
+                    "Omega Cyber-Industrial Apocalypse (GOD TIER)",
+                    "Omega Nuclear Tearout Core (GOD TIER)",
+                    "Omega Quantum Acid Techno (GOD TIER)",
+                    "Omega Abyssal Doomstep Protocol (GOD TIER)",
+                    "Omega Solar Flare Hardstyle (GOD TIER)",
+                    "Omega Astral Phonk Overdrive (GOD TIER)",
+                    "Omega Obsidian Dark Trap Symphony (GOD TIER)",
+                    "Omega Velocity Uptempo 220 (GOD TIER)",
+                    "Omega Bio-Mechanical EBM Anthem (GOD TIER)",
+                    "Omega Void-Walker Dark Ambient Sub (GOD TIER)",
+                    "Omega Plasma Glitch-Bass Matrix (GOD TIER)",
+                    "Omega Titan Hybrid Orchestral Bass (GOD TIER)",
+                    "Omega Neon-Noir Cyberpunk Bassline (GOD TIER)",
+                    "Omega Inferno Death-Rap Guillotine (GOD TIER)",
+                    "Omega Zenith Melodic Color-Bass (GOD TIER)",
+                    "Omega Goliath UK Drill 808 Engine (GOD TIER)",
+                    "Omega Chronos Hi-Tech Psy-Reactor (GOD TIER)",
+                    "Omega Singularity Final Boss Rave (GOD TIER)"
+                ]
+            }
         ];
+
+        function isOmegaKey(key) {
+            const omegaCat = categories.find(c => c.name.includes('OMEGA'));
+            return omegaCat ? omegaCat.keys.includes(key) : false;
+        }
 
         function renderLibrary(filterText = '') {
             const container = document.getElementById('style-container');
@@ -811,6 +1505,9 @@
             
             categories.forEach(cat => {
                 const filteredKeys = cat.keys.filter(key => {
+                    if (ProFeatures.favFilterOnly && !ProFeatures.favorites.includes(key)) {
+                        return false;
+                    }
                     const promptText = fullPrompts[key] || '';
                     return key.toLowerCase().includes(filterText.toLowerCase()) || 
                            promptText.toLowerCase().includes(filterText.toLowerCase());
@@ -821,7 +1518,6 @@
                 const section = document.createElement('div');
                 section.className = "animate-fade space-y-6";
                 
-                // Špeciálny štýl nadpisu pre Omegu
                 const isOmega = cat.name.includes('OMEGA');
                 const titleStyle = isOmega ? 'text-fuchsia-500 border-fuchsia-500 text-shadow-[0_0_10px_#d946ef]' : 'text-brand-primary border-brand-primary';
 
@@ -830,18 +1526,23 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         ${filteredKeys.map(key => {
                             const prompt = fullPrompts[key] || "No data";
-                            const borderGlow = isOmega ? 'border-fuchsia-500/30 hover:border-fuchsia-400 hover:shadow-[0_0_20px_rgba(217,70,239,0.3)]' : '';
+                            const borderGlow = isOmega ? 'hud-panel-omega border-fuchsia-500/30 hover:border-fuchsia-400 hover:shadow-[0_0_20px_rgba(217,70,239,0.3)]' : '';
                             const tagStyle = isOmega ? 'text-fuchsia-400 border-fuchsia-500' : 'text-brand-primary border-brand-primary';
                             const titleColor = isOmega ? 'group-hover:text-fuchsia-400' : 'group-hover:text-brand-primary';
-                            const badgeText = isOmega ? '[GOD_NODE]' : '[PRO_NODE]';
+                            const badgeText = isOmega ? '[GOD_NODE // PAID]' : '[PRO_NODE]';
+                            const isFav = ProFeatures.favorites.includes(key);
+                            const safeKey = key.replace(/'/g, "\\'");
 
                             return `
-                                <div onclick="handleStyleClick('${key}')" class="style-tag p-5 rounded-none cursor-pointer group relative overflow-hidden flex flex-col justify-between ${borderGlow}">
+                                <div onclick="handleStyleClick('${safeKey}')" class="style-tag hud-panel p-5 rounded-none cursor-pointer group relative overflow-hidden flex flex-col justify-between ${borderGlow}">
                                     ${isOmega ? '<div class="absolute inset-0 bg-fuchsia-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>' : ''}
                                     <div class="mb-3 relative z-10">
                                         <div class="flex items-center justify-between mb-2">
                                             <span class="border px-2 py-0.5 text-[8px] font-bold tracking-widest ${tagStyle}">${badgeText}</span>
-                                            <span class="text-slate-700 ${titleColor} transition-colors duration-300 text-[10px] font-mono">[COPY]</span>
+                                            <div class="flex items-center gap-2">
+                                                <button type="button" onclick="ProFeatures.toggleFavorite(event, '${safeKey}')" title="Uložiť do obľúbených (Platená funkcia)" class="text-xs px-1 transition-transform hover:scale-125 ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}">${isFav ? '★' : '☆'}</button>
+                                                <span class="text-slate-700 ${titleColor} transition-colors duration-300 text-[10px] font-mono">[COPY]</span>
+                                            </div>
                                         </div>
                                         <h4 class="font-bold text-white uppercase text-xs tracking-wider transition-colors font-mono ${titleColor}">${key}</h4>
                                     </div>
@@ -878,12 +1579,12 @@
                 return;
             }
 
-            // OMEGA EXCLUSIVE CHECK - Pustí ďalej, iba ak má používateľ zakúpený OMEGA plán
-            if (key === 'Omega Extreme Bass Duet (EXCLUSIVE)') {
+            // OMEGA EXCLUSIVE CHECK - Pustí ďalej, iba ak má používateľ zakúpený OMEGA plán (platí pre všetky Omega štýly)
+            if (isOmegaKey(key)) {
                 const sub = await PremiumSystem.getSubscription();
                 if (!sub || sub.planName !== 'OMEGA') {
                     document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
-                    PremiumSystem.showExpiredNotification("ACCESS DENIED: TENTO UZOL VYŽADUJE OMEGA_BASS_PROTOCOL.");
+                    PremiumSystem.showExpiredNotification("ACCESS DENIED: TENTO PLATENÝ UZOL VYŽADUJE OMEGA_BASS_PROTOCOL.");
                     return;
                 }
             }
@@ -898,8 +1599,7 @@
 
             const notif = document.getElementById('notification');
             
-            // Špeciálna farba notifikácie ak kopírujeme Omega prompt
-            if(key.includes("Omega Extreme Bass Duet")) {
+            if(isOmegaKey(key)) {
                 notif.className = "fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] px-6 py-4 border border-fuchsia-500 bg-black text-fuchsia-500 font-bold shadow-[0_0_30px_#d946ef] hidden transform transition-all duration-300 uppercase tracking-widest text-xs cyber-glitch";
                 notif.innerHTML = "&gt;&gt;&gt; OMEGA_GOD_TIER_PROMPT_COPIED";
             } else {
@@ -915,7 +1615,6 @@
             selectedPlan = { name: plan, days: days };
             document.getElementById('modal-plan-name').textContent = plan;
             
-            // Vizuál modalu podľa plánu (Omega plan má fuchsia farby)
             if(plan === 'OMEGA') {
                 document.getElementById('modal-plan-name').classList.replace('text-brand-primary', 'text-fuchsia-500');
             } else {
@@ -939,9 +1638,6 @@
 
         function updateUIAfterPayment(plan, expiresAt) {
             const dateStr = new Date(expiresAt).toLocaleDateString('sk-SK');
-            
-            let colorClass = 'text-green-500';
-            if(plan === 'OMEGA') colorClass = 'text-fuchsia-500';
 
             document.getElementById('account-status').textContent = `[ DECRYPTED: ${plan} ]`;
             document.getElementById('account-status').className = `uppercase px-2 py-0.5 bg-black/40 border ${plan === 'OMEGA' ? 'border-fuchsia-500/50 text-fuchsia-500 shadow-[0_0_10px_rgba(217,70,239,0.3)]' : 'border-green-500/50 text-green-500 shadow-[0_0_10px_rgba(34,197,94,0.3)]'}`;
@@ -950,6 +1646,9 @@
             if(plan === 'OMEGA') {
                 document.getElementById('expiry-banner').classList.replace('bg-brand-primary', 'bg-fuchsia-500');
                 document.getElementById('expiry-banner').classList.replace('shadow-[0_0_20px_#00ff66]', 'shadow-[0_0_20px_#d946ef]');
+            } else {
+                document.getElementById('expiry-banner').classList.replace('bg-fuchsia-500', 'bg-brand-primary');
+                document.getElementById('expiry-banner').classList.replace('shadow-[0_0_20px_#d946ef]', 'shadow-[0_0_20px_#00ff66]');
             }
 
             document.getElementById('expiry-date-display').textContent = dateStr;
@@ -958,6 +1657,8 @@
                     <span class="w-2 h-2 ${plan === 'OMEGA' ? 'bg-fuchsia-500' : 'bg-brand-primary'} animate-ping"></span> [ SYSTEM_OK: DECRYPTED ]
                 </div>
             `;
+
+            ProFeatures.syncLockState(plan);
         }
 
         function resetUIToBasic() {
@@ -968,6 +1669,7 @@
             document.getElementById('nav-action').innerHTML = `
                 <a href="#pricing" class="border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-black px-5 py-2 text-xs font-bold transition transform active:scale-95 tracking-widest shadow-[0_0_10px_rgba(0,255,102,0.3)]">BYPASS_SYS</a>
             `;
+            ProFeatures.syncLockState(null);
         }
 
         function closeSuccess() {
@@ -975,7 +1677,17 @@
             document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
         }
 
-        window.onload = () => { renderLibrary(); };
+        // Živé systémové hodiny pre HUD telemetriu
+        function updateHudClock() {
+            const el = document.getElementById('hud-clock');
+            if (el) el.textContent = new Date().toLocaleTimeString('sk-SK');
+        }
+
+        window.onload = () => { 
+            renderLibrary(); 
+            updateHudClock();
+            setInterval(updateHudClock, 1000);
+        };
     </script>
 </body>
 </html>
